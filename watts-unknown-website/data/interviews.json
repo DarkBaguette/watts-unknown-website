@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "name": "David Carrascosa",
+    "company": "Saitec Offshore Technologies",
+    "title": "COO",
+    "episode": "Episode 1",
+    "date": "October 2, 2025",
+    "location": "Spain",
+    "description": "What happens when wind power leaves the shore behind? David takes us deep into the future of energy — floating wind platforms that unlock parts of the ocean once thought impossible.",
+    "videoUrl": "https://www.youtube.com/embed/YOUR_VIDEO_ID_1",
+    "topics": ["Floating Wind", "Offshore Energy", "Marine Technology"],
+    "companyUrl": "https://saitec-offshore.com/en/",
+    "thumbnail": "assets/interviews/saitec-thumb.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Alejandro Márquez",
+    "company": "Magallanes Renovables",
+    "title": "CEO",
+    "episode": "Episode 2",
+    "date": "October 7, 2025",
+    "location": "Spain",
+    "description": "From a diving accident in the Strait of Gibraltar to one of Europe's most advanced floating tidal energy technologies. Alex shares the journey of turning ocean currents into clean, predictable power.",
+    "videoUrl": "https://www.youtube.com/embed/YOUR_VIDEO_ID_2",
+    "topics": ["Tidal Energy", "Ocean Power", "Renewable Innovation"],
+    "companyUrl": "https://www.magallanesrenovables.com/",
+    "thumbnail": "assets/interviews/magallanes-thumb.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Karina Yamamoto",
+    "company": "Gridbrid",
+    "title": "Co-Founder & CEO",
+    "episode": "Episode 4",
+    "date": "October 24, 2025",
+    "location": "Spain",
+    "description": "Forbes 30 Under 30 entrepreneur making complexity accessible in the energy world. Karina shares how data modeling, simulation, and collaboration are reshaping how we plan, build, and finance renewable projects.",
+    "videoUrl": "https://www.youtube.com/embed/YOUR_VIDEO_ID_3",
+    "topics": ["Energy Modeling", "Clean Tech", "Software Innovation"],
+    "companyUrl": "https://gridbrid.com/",
+    "thumbnail": "assets/interviews/gridbrid-thumb.jpg"
+  }
+]
+
+
+
+

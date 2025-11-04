@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Add Interview - Watts Unknown</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+            color: #fff;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(26, 153, 128, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 50px rgba(26, 153, 128, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #1A9980;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1A9980;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(26, 153, 128, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1A9980;
+            box-shadow: 0 0 20px rgba(26, 153, 128, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .topics-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .topic-tag {
+            background: rgba(26, 153, 128, 0.2);
+            border: 1px solid #1A9980;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .remove-topic {
+            cursor: pointer;
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #1A9980;
+            color: #000;
+            box-shadow: 0 4px 20px rgba(26, 153, 128, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px #1A9980;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #1A9980;
+            border: 2px solid #1A9980;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .output-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #1A9980;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .output-box.visible {
+            display: block;
+        }
+
+        .output-box pre {
+            color: #1A9980;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            margin-top: 1rem;
+        }
+
+        .help-text {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.25rem;
+        }
+
+        .logo {
+            width: 150px;
+            margin-bottom: 2rem;
+        }
+
+        #topicsList {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <img src="assets/logo.png" alt="Watts Unknown" class="logo">
+        <h1>Add New Interview</h1>
+        <p class="subtitle">Fill in the details below to add a new interview to your website</p>
+
+        <form id="interviewForm">
+            <div class="form-group">
+                <label for="name">Guest Name *</label>
+                <input type="text" id="name" required placeholder="e.g., Karina Yamamoto">
+            </div>
+
+            <div class="form-group">
+                <label for="company">Company/Organization *</label>
+                <input type="text" id="company" required placeholder="e.g., Gridbrid">
+            </div>
+
+            <div class="form-group">
+                <label for="title">Job Title *</label>
+                <input type="text" id="title" required placeholder="e.g., Co-Founder & CEO">
+            </div>
+
+            <div class="form-group">
+                <label for="episode">Episode Number/Name *</label>
+                <input type="text" id="episode" required placeholder="e.g., Episode 5">
+            </div>
+
+            <div class="form-group">
+                <label for="date">Interview Date *</label>
+                <input type="text" id="date" required placeholder="e.g., November 15, 2025">
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location *</label>
+                <input type="text" id="location" required placeholder="e.g., Barcelona, Spain">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" required placeholder="Write a compelling 2-3 sentence description of what you discussed..."></textarea>
+                <span class="help-text">Keep it engaging and concise</span>
+            </div>
+
+            <div class="form-group">
+                <label for="videoUrl">YouTube Video URL *</label>
+                <input type="url" id="videoUrl" required placeholder="https://www.youtube.com/embed/YOUR_VIDEO_ID">
+                <span class="help-text">Use the embed URL (from Share → Embed). Example: https://www.youtube.com/embed/dQw4w9WgXcQ</span>
+            </div>
+
+            <div class="form-group">
+                <label for="topicInput">Topics (2-4 recommended)</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="topicInput" placeholder="e.g., Clean Energy">
+                    <button type="button" class="btn btn-secondary" onclick="addTopic()">Add</button>
+                </div>
+                <div id="topicsList"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="companyUrl">Company Website (optional)</label>
+                <input type="url" id="companyUrl" placeholder="https://company-website.com">
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Generate Interview Code</button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+            </div>
+        </form>
+
+        <div id="outputBox" class="output-box">
+            <h3 style="color: #1A9980; margin-bottom: 1rem;">✅ Interview Code Generated!</h3>
+            <p style="margin-bottom: 1rem;">Copy this code and add it to your <code>data/interviews.json</code> file:</p>
+            <pre id="outputCode"></pre>
+            <button class="btn btn-primary copy-btn" onclick="copyToClipboard()">📋 Copy to Clipboard</button>
+            <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.6);">
+                <strong>Next Steps:</strong><br>
+                1. Open <code>data/interviews.json</code><br>
+                2. Add a comma after the last interview<br>
+                3. Paste this code before the closing bracket <code>]</code><br>
+                4. Save the file and refresh your website!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let topics = [];
+        let nextId = 4; // Update this when you add interviews
+
+        function addTopic() {
+            const input = document.getElementById('topicInput');
+            const topic = input.value.trim();
+            
+            if (topic && !topics.includes(topic)) {
+                topics.push(topic);
+                renderTopics();
+                input.value = '';
+            }
+        }
+
+        function removeTopic(topic) {
+            topics = topics.filter(t => t !== topic);
+            renderTopics();
+        }
+
+        function renderTopics() {
+            const list = document.getElementById('topicsList');
+            list.innerHTML = topics.map(topic => `
+                <span class="topic-tag">
+                    ${topic}
+                    <span class="remove-topic" onclick="removeTopic('${topic}')">×</span>
+                </span>
+            `).join('');
+        }
+
+        // Allow Enter key to add topic
+        document.getElementById('topicInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addTopic();
+            }
+        });
+
+        document.getElementById('interviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const interview = {
+                id: nextId,
+                name: document.getElementById('name').value,
+                company: document.getElementById('company').value,
+                title: document.getElementById('title').value,
+                episode: document.getElementById('episode').value,
+                date: document.getElementById('date').value,
+                location: document.getElementById('location').value,
+                description: document.getElementById('description').value,
+                videoUrl: document.getElementById('videoUrl').value,
+                topics: topics,
+                companyUrl: document.getElementById('companyUrl').value || "",
+                thumbnail: ""
+            };
+
+            const jsonCode = JSON.stringify(interview, null, 2);
+            document.getElementById('outputCode').textContent = jsonCode;
+            document.getElementById('outputBox').classList.add('visible');
+            document.getElementById('outputBox').scrollIntoView({ behavior: 'smooth' });
+
+            nextId++;
+        });
+
+        function copyToClipboard() {
+            const code = document.getElementById('outputCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('✅ Copied to clipboard! Now paste it into data/interviews.json');
+            });
+        }
+
+        function resetForm() {
+            document.getElementById('interviewForm').reset();
+            topics = [];
+            renderTopics();
+            document.getElementById('outputBox').classList.remove('visible');
+        }
+    </script>
+</body>
+</html>
+
+
+
+
